@@ -1,0 +1,62 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Payment{% endblock title %}
+{% block main-content %}
+<body>
+<style>
+    .razorpay-payment-button
+    {
+        background-color:black; /* Green */
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+    }
+</style>
+<br>
+<br>
+<div>
+  <center>
+  <div class="container">
+    <div class="row mt-5">
+     <div class="col-sm-6">
+       <h4>Order Summary</h4>
+       <hr>
+       {% for item in cart_items %}
+         <div class="card mb-2">
+           <div class="card-body">
+             <h5>Product: {{item.product.title}}</h5>
+             <p>Quantity: {{item.quantity}}</p>
+             <p class="fw-bold">Price: {{item.total_cost}}</p>
+           </div>
+         </div>
+         {% endfor %}
+         <div class="card mb-2">
+           <div class="card-body">
+             <p class="fw-bold">Total_cost + shpping 70.00 = {{total }}</p>
+           </div>
+         </div>
+       <small>Term and Condition: Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia, ullam saepe! Iure optio repellat dolor velit, minus rem. Facilis cumque neque numquam laboriosam, accusantium adipisci nisi nihil in et quis?</small>
+     </div>
+<form action="/payment_success/" method="POST">
+
+    
+        <script src="https://checkout.razorpay.com/v1/checkout.js" data-key="rzp_test_zmKYZzDrsB34iN" data-amount="{{amount}}" data-currency="INR" data-order_id="{{payment.id}}" data-buttontext="Make Payment" data-name="Professional Cipher" data-description="Django and Data Science"
+            data-image="https://example.com/your_logo.jpg" data-prefill.name="PC" data-prefill.email="pc@studygyaan.com" data-theme.color="#F37254">
+        </script>
+    
+    <input type="hidden" custom="Hidden Element" name="hidden">
+</form>
+
+
+</div>
+</div>
+</center>
+</div>
+<br>
+</body>
+{% endblock main-content %}
+    
